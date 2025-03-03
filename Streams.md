@@ -4,7 +4,7 @@ Stream is based on [HasNext](https://github.com/shlax/wisp/blob/main/src/main/sc
 
 soo in configuration with one source, one worker and one sink
 
-![stream](https://github.com/shlax/wisp/blob/main/doc/stream.drawio.svg)
+![stream](https://raw.githubusercontent.com/wiki/shlax/wisp/img/stream.drawio.svg)
 
 1. message (HasNext) is going to be send from **sink** to **worker** 
 2. message (HasNext) is going to be send **worker** to **source**
