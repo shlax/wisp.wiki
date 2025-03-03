@@ -9,9 +9,4 @@ soo in configuration with one source, one worker and one sink
 4. message (Next/End) is going to be send **worker** to **sink**
 5. message (HasNext) is going to be send from **sink** to **worker** and so on ... until stream ends
 
-
-
-
-
-
-
+![stream](https://github.com/shlax/wisp/blob/main/doc/stream.drawio.svg)
