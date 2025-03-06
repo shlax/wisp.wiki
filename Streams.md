@@ -11,3 +11,22 @@ soo in configuration with one source, one worker and one sink
 3. message (Next/End) is going to be send **source** to **worker**
 4. message (Next/End) is going to be send **worker** to **sink**
 5. message (HasNext) is going to be send from **sink** to **worker** and so on ... until stream ends
+
+above situation in ![code](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/Streams.scala#L18) 
+
+```scala
+val system:ActorSystem = ???
+// test data
+val data = 1 to 3
+// give system as ExecutionContext
+system.as { sys =>
+  // create graph builder
+  val graph = StreamGraph(sys)
+  // convert data to Source
+  val source = data.asSource
+  // create stream from source then add 1 and print result
+  val stream = graph.from(source).map(_ + 1).to(println)
+  // start execution and wait for completion
+  Await.ready(stream.start(), 1.second)
+}
+```
