@@ -17,15 +17,12 @@ The above situation as [example](https://github.com/shlax/wisp/blob/main/src/tes
 ```scala
 // test data
 val data = 1 to 3
-// give system as ExecutionContext
-system.as { sys =>
-  // create graph builder
-  val graph = StreamGraph(sys)
-  // convert data to Source
-  val source = data.asSource
-  // create stream from source then add 1 and print result
-  val stream = graph.from(source).map(_ + 1).to(println)
-  // start execution and wait for completion
-  Await.ready(stream.start(), 1.second)
-}
+// create graph builder
+val graph = StreamGraph(system)
+// convert data to Source
+val source = data.asSource
+// create stream from source then add 1 and print result
+val stream = graph.from(source).map(_ + 1).to(println)
+// start execution and wait for completion
+Await.ready(stream.start(), 1.second)
 ```
