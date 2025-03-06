@@ -12,7 +12,7 @@ soo in configuration with one source, one worker and one sink
 4. message (Next/End) is going to be send **worker** to **sink**
 5. message (HasNext) is going to be send from **sink** to **worker** and so on ... until stream ends
 
-above situation as [example](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/Streams.scala) where `system` is [ActorSystem](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/ActorSystem.scala) 
+The above situation as [example](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/Streams.scala) where `system` is [ActorSystem](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/ActorSystem.scala) 
 
 ```scala
 // test data
