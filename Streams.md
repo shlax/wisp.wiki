@@ -34,11 +34,7 @@ Multiple workers
 ![Multiple workers](https://raw.githubusercontent.com/wiki/shlax/wisp/img/split.drawio.svg)
 
 ```scala
-// convert data to Source
-val source = data.asSource
-// create graph builder
-val graph = StreamGraph(system)
-// create stream from source
+// create stream
 val stream = graph.from(source).as{ src =>
   
   // create worker 1
@@ -52,9 +48,38 @@ val stream = graph.from(source).as{ src =>
     Thread.sleep(20)
     "w2:"+i
   }).to(println) // to sink 2
-
-  List(w1, w2)
+  
+  Seq(w1, w2)
 }
 // start execution and wait for completion
 Await.ready(Future.sequence(stream.map(_.start())), 1.second)
+```
+
+---
+
+Zip streams
+
+![Multiple workers](https://raw.githubusercontent.com/wiki/shlax/wisp/img/zip.drawio.svg)
+
+```scala
+// create stream
+val stream = graph.from(source).as { src =>
+
+  // create worker 1
+  val w1 = src.map(i => {
+    Thread.sleep(10)
+    "w1:" + i
+  })
+
+  // create worker 2
+  val w2 = src.map(i => {
+    Thread.sleep(20)
+    "w2:" + i
+  })
+
+  // zip streams
+  graph.zip(Seq(w1, w2)).to(println)
+}
+// start execution and wait for completion
+Await.ready(stream.start(), 1.second)
 ```
