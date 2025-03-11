@@ -26,3 +26,34 @@ val stream = graph.from(source).map(_ + 1).to(println)
 // start execution and wait for completion
 Await.ready(stream.start(), 1.second)
 ```
+
+---
+
+Multiple workers
+
+![Multiple workers](https://raw.githubusercontent.com/wiki/shlax/wisp/img/split.drawio.svg)
+
+```scala
+// convert data to Source
+val source = data.asSource
+// create stream from source
+val stream = graph.from(source).as{ src =>
+  
+  // create worker 1
+  val w1 = src.map(i => {
+    Thread.sleep(10)
+    "w1:"+i
+  }).to(println) // to sink 1 
+  
+  // create worker 2
+  val w2 = src.map(i => {
+    Thread.sleep(20)
+    "w2:"+i
+  }).to(println) // to sink 2
+
+  List(w1, w2)
+}
+// start execution and wait for completion
+Await.ready(Future.sequence(stream.map(_.start())), 1.second)
+>>>>>>> e4c42a0 (doc)
+```
