@@ -29,7 +29,7 @@ Await.ready(stream.start(), 1.second)
 
 ---
 
-Multiple workers
+**Multiple workers**
 
 ![Multiple workers](https://raw.githubusercontent.com/wiki/shlax/wisp/img/split.drawio.svg)
 
@@ -57,7 +57,9 @@ Await.ready(Future.sequence(stream.map(_.start())), 1.second)
 
 ---
 
-Zip streams
+**Zip streams**
+
+Combine multiple streams into one
 
 ![Multiple workers](https://raw.githubusercontent.com/wiki/shlax/wisp/img/zip.drawio.svg)
 
