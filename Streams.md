@@ -36,6 +36,8 @@ Multiple workers
 ```scala
 // convert data to Source
 val source = data.asSource
+// create graph builder
+val graph = StreamGraph(system)
 // create stream from source
 val stream = graph.from(source).as{ src =>
   
@@ -55,5 +57,4 @@ val stream = graph.from(source).as{ src =>
 }
 // start execution and wait for completion
 Await.ready(Future.sequence(stream.map(_.start())), 1.second)
->>>>>>> e4c42a0 (doc)
 ```
