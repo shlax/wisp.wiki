@@ -57,7 +57,7 @@ Await.ready(Future.sequence(stream.map(_.start())), 1.second)
 
 ---
 
-**Zip streams**
+**Zip**
 
 Combine multiple streams into one
 
