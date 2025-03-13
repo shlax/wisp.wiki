@@ -126,7 +126,7 @@ Await.ready(Future.sequence(stream.map(_.start())), 1.second)
 ## Source
 
 [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala) is iterator more suitable for messaging than combines `hasNext()` with `next()` to one operation `next():Option[?]`.
-  
-
+ 
 ## Sink
 
+[Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) 
