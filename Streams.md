@@ -132,4 +132,4 @@ Await.ready(Future.sequence(stream.map(_.start())), 1.second)
 [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) is collector of values that terminates stream.
 
 ## Examples
-[Jdbc/SQL](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/SqlHelloWorld.scala#L52) - processing data from SQL server
+[Jdbc/SQL](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/SqlHelloWorld.scala#L60) - processing data from SQL server
