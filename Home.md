@@ -1,13 +1,12 @@
 Simple implementation of the actor model with streams api
 
-* Actors are untyped
 * Actors can be garbage collected after reference is lost
 
 [Hello world](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/HelloWorld.scala)
 
 ```scala
 class HelloActor(inbox:Inbox) extends AbstractActor(inbox){
-  override def accept(from: ActorLink): PartialFunction[Any, Unit] = {
+  override def apply(from: ActorLink[Any]): PartialFunction[Any, Unit] = {
     case a => println(a)
   }
 }
@@ -25,7 +24,7 @@ ActorSystem() | { system =>
 
 ```scala
 class HelloActor(inbox: Inbox) extends AbstractActor(inbox) {
-  override def accept(from: ActorLink): PartialFunction[Any, Unit] = {
+  override def apply(from: ActorLink[Any]): PartialFunction[Any, Unit] = {
     case a =>
       // send message back
       from << "Hello "+a
