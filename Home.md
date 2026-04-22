@@ -5,7 +5,7 @@ Simple implementation of the actor model with streams api
 [Hello world](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/HelloWorld.scala)
 
 ```scala
-class HelloActor(inbox:Inbox) extends AbstractActor(inbox){
+class HelloActor(inbox:ActorScheduler[Any]) extends AbstractActor(inbox){
   override def apply(from: ActorLink[Any]): PartialFunction[Any, Unit] = {
     case a => println(a)
   }
@@ -23,7 +23,7 @@ ActorSystem() | { system =>
 [Ask hello world](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/AskHelloWorld.scala)
 
 ```scala
-class HelloActor(inbox: Inbox) extends AbstractActor(inbox) {
+class HelloActor(inbox: ActorScheduler[Any]) extends AbstractActor(inbox) {
   override def apply(from: ActorLink[Any]): PartialFunction[Any, Unit] = {
     case a =>
       // send message back
