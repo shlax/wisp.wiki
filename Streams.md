@@ -18,7 +18,7 @@ The above situation as [example](https://github.com/shlax/wisp/blob/main/src/tes
 // test data
 val data = 1 to 3
 // create graph builder
-val graph = StreamGraph(system)
+val graph = StreamGraph()
 // convert data to Source
 val source = data.asSource
 // create stream from source then add 1 and print result
