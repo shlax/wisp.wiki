@@ -29,8 +29,8 @@ class SquaredActor(inbox: ActorScheduler[Int, String]) extends AbstractActor(inb
 }
 
 // create ActorSystem and close it
-ActorSystem() | { system =>
-  given ExecutionContext = system
+ActorSystem() || { system =>
+  // given ExecutionContext = system
 
   //  create hello actor
   val link : Link[Int, String] = system.create(SquaredActor(_))
