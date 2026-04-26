@@ -1,7 +1,7 @@
 Simple implementation of the actor model with streams api
 
 * Actors can be garbage collected after reference is lost
-* Implements java.concurrent.Flow interface
+* Implements java.util.concurrent.Flow interface
 
 [Hello world](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/HelloWorld.scala)
 
