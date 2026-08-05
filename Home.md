@@ -62,7 +62,7 @@ ActorSystem() || { system =>
     from << PingPongMessage.Pong // send Pong back
   })
   
-  // send PingPongMessage.Ping
+  // send Ping
   val result = actor.ask(PingPongMessage.Ping)
   Await.result(result, 1.second)
   println(result.value.get) // prints Pong
