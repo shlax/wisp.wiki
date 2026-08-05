@@ -44,3 +44,27 @@ ActorSystem() || { system =>
 
 }
 ```
+
+[Actor from function](https://github.com/shlax/wisp/blob/main/src/test/scala/org/wisp/test/wiki/PingPong.scala)
+
+```scala
+enum PingPongMessage {
+    case Ping, Pong
+}
+
+// create ActorSystem and close it
+ActorSystem() || { system =>
+  // given ExecutionContext = system
+  
+  // 
+  val actor = system.apply[PingPongMessage.Ping.type , PingPongMessage.Pong.type]( from => { value =>
+    println(value) // prints Ping
+    from << PingPongMessage.Pong // send Pong back
+  })
+  
+  val result = actor.ask(PingPongMessage.Ping)
+  Await.result(result, 1.second)
+  println(result.value.get) // prints Pong
+  
+}
+```
