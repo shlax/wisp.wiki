@@ -56,12 +56,13 @@ enum PingPongMessage {
 ActorSystem() || { system =>
   // given ExecutionContext = system
   
-  // 
+  // create actor that consumes PingPongMessage.Ping.type and responds with PingPongMessage.Pong.type
   val actor = system.apply[PingPongMessage.Ping.type , PingPongMessage.Pong.type]( from => { value =>
     println(value) // prints Ping
     from << PingPongMessage.Pong // send Pong back
   })
   
+  // sends PingPongMessage.Ping
   val result = actor.ask(PingPongMessage.Ping)
   Await.result(result, 1.second)
   println(result.value.get) // prints Pong
