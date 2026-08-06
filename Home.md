@@ -69,3 +69,11 @@ ActorSystem() || { system =>
   
 }
 ```
+
+Also partial functions can be used 
+
+```scala
+system.apply[PingPongMessage.Ping.type , PingPongMessage.Pong.type]( from => {
+  case PingPongMessage.Ping => from << PingPongMessage.Pong
+})
+```
