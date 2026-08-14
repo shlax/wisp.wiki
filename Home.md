@@ -78,7 +78,7 @@ system.apply[PingPongMessage.Ping.type , PingPongMessage.Pong.type]( from => {
 })
 ```
 
-# Architecture
+## Architecture
 
 Link is Consumer of Messages. Message encapsulates value and Link to sender.
 
