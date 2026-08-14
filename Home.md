@@ -92,6 +92,5 @@ Actor is Link that schedules messages over ActorScheduler
 ```scala
 trait Actor[-T, +R] extends Link[T, R]
   def apply(from:Link[R, T]) : T => Unit // will be called from ActorScheduler
-  override def apply(m: Message[T, R]): Unit = 
-    scheduler.schedule(m)
+  override def apply(m: Message[T, R]): Unit = scheduler.schedule(m)
 ```
