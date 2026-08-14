@@ -77,3 +77,21 @@ system.apply[PingPongMessage.Ping.type , PingPongMessage.Pong.type]( from => {
   case PingPongMessage.Ping => from << PingPongMessage.Pong
 })
 ```
+
+# Architecture
+
+Link is Consumer of Messages. Message encapsulates value and Link to sender.
+
+```scala
+trait Link[-T, +R] extends Consumer[Message[T, R]]
+class Message[+T, -R](val value:T, val sender:Link[R, T])
+```
+
+Actor is Link that schedules messages over ActorScheduler
+
+```scala
+trait Actor[-T, +R] extends Link[T, R]
+  def apply(from:Link[R, T]) : T => Unit // will be called from ActorScheduler
+  override def apply(m: Message[T, R]): Unit = 
+    scheduler.schedule(m)
+```
