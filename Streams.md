@@ -2,6 +2,8 @@ Stream is based on [next(callback)](https://github.com/shlax/wisp/blob/main/src/
 * [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala) : is propagated upstream (from [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) to [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala))
 * [Next](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala)/[End](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala): is propagated downstream (from [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala) to [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala))
 
+On calling `next(callback)` callback is going to be called with `Next` or `End` message one time.
+
 soo in configuration with one source, one worker and one sink
 
 ![stream](https://raw.githubusercontent.com/wiki/shlax/wisp/img/stream.drawio.svg)
