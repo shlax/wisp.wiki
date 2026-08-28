@@ -1,8 +1,6 @@
-Stream is based on [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala#L23) => [Next](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala#L11)/[End](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala#L16) messages where
-* [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala#L23) : is propagated upstream (from [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) to [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala))
-* [Next](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala#L11)/[End](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Response.scala#L16): is propagated downstream (from [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala) to [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala))
-
-Per one `next(callback)` call, exactly one `callback` is going to be called with `Next` or `End` message.
+Stream is based on [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala) => Some/None messages where
+* [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Operation.scala): is propagated upstream (from [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) to [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala))
+* Some/None: is propagated downstream (from [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala) to [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala))
 
 soo in configuration with one source, one worker and one sink
 
