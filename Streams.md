@@ -1,5 +1,5 @@
 Stream is based on [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala) => Some/None messages where
-* [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/Operation.scala): is propagated upstream (from [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) to [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala))
+* [next(callback)](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/iterator/StreamFlow.scala): is propagated upstream (from [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala) to [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala))
 * Some/None: is propagated downstream (from [Source](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Source.scala) to [Sink](https://github.com/shlax/wisp/blob/main/src/main/scala/org/wisp/stream/Sink.scala))
 
 soo in configuration with one source, one worker and one sink
