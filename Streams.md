@@ -104,13 +104,13 @@ val stream = graph.from(source).as { src =>
 src.split{ split =>
 
   // create worker 1
-  val w1 = split.next().map(i => {
+  val w1 = split.copy.map(i => {
     Thread.sleep(10)
     "w1:" + i
   }).to(println) // to sink 1
 
   // create worker 2
-  val w2 = split.next().map(i => {
+  val w2 = split.copy.map(i => {
     Thread.sleep(20)
     "w2:" + i
   }).to(println) // to sink 2
